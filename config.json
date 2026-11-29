@@ -1,0 +1,29 @@
+{
+  "mods": [
+    { "id": "windows-11-taskbar-styler",        "onA": true,  "onB": false },
+    { "id": "taskbar-auto-hide-when-maximized", "onA": true,  "onB": false },
+    { "id": "taskbar-icon-size",                "onA": true,  "onB": false },
+    { "id": "taskbar-dock-animation",           "onA": true,  "onB": true  }
+  ],
+
+  "hideIconsInA": true,
+  "restoreExplorerWindows": true,
+  "verboseLog": false,
+
+  "transition": "fade",
+
+  "autoHideByteA": 3,
+  "autoHideByteB": 2,
+
+  "overlayColor": [0, 0, 0],
+
+  "fadeInSteps": 20,
+  "fadeInDelayMs": 25,
+  "holdMs": 250,
+  "fadeOutSteps": 12,
+  "fadeOutDelayMs": 25,
+
+  "wallpaperSettleMs": 700,
+  "readyTimeoutMs": 8000,
+  "readyStableMs": 300
+}

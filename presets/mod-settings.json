@@ -1,0 +1,229 @@
+{
+    "note":  "Windhawk mod settings for the default look. Import with tools\\import-mod-settings.vbs",
+    "exportedAt":  "2026-11-29",
+    "mods":  {
+                 "windows-11-taskbar-styler":  [
+                                                   {
+                                                       "name":  "theme",
+                                                       "kind":  "String",
+                                                       "value":  "LiquidGlass2"
+                                                   },
+                                                   {
+                                                       "name":  "styleConstants[0]",
+                                                       "kind":  "String",
+                                                       "value":  ""
+                                                   },
+                                                   {
+                                                       "name":  "resourceVariables[0].variableKey",
+                                                       "kind":  "String",
+                                                       "value":  ""
+                                                   },
+                                                   {
+                                                       "name":  "resourceVariables[0].value",
+                                                       "kind":  "String",
+                                                       "value":  ""
+                                                   },
+                                                   {
+                                                       "name":  "themeResourceVariables[0]",
+                                                       "kind":  "String",
+                                                       "value":  ""
+                                                   },
+                                                   {
+                                                       "name":  "clickThroughTaskbar",
+                                                       "kind":  "DWord",
+                                                       "value":  0
+                                                   },
+                                                   {
+                                                       "name":  "xamlDiagnosticsHandling",
+                                                       "kind":  "String",
+                                                       "value":  "alert"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[0].target",
+                                                       "kind":  "String",
+                                                       "value":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[0].styles[0]",
+                                                       "kind":  "String",
+                                                       "value":  "Margin=0,0,0,44"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[1].target",
+                                                       "kind":  "String",
+                                                       "value":  "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton \u003e Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[1].styles[0]",
+                                                       "kind":  "String",
+                                                       "value":  "CornerRadius=40"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[2].target",
+                                                       "kind":  "String",
+                                                       "value":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid \u003e Taskbar.TaskbarBackground \u003e Grid \u003e Rectangle#BackgroundFill"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[2].styles[0]",
+                                                       "kind":  "String",
+                                                       "value":  "RadiusX=43"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[2].styles[1]",
+                                                       "kind":  "String",
+                                                       "value":  "RadiusY=43"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[3].target",
+                                                       "kind":  "String",
+                                                       "value":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid \u003e Taskbar.TaskbarBackground \u003e Grid \u003e Rectangle#BackgroundStroke"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[3].styles[0]",
+                                                       "kind":  "String",
+                                                       "value":  "RadiusX=43"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[3].styles[1]",
+                                                       "kind":  "String",
+                                                       "value":  "RadiusY=43"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[4].target",
+                                                       "kind":  "String",
+                                                       "value":  "StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[4].styles[0]",
+                                                       "kind":  "String",
+                                                       "value":  "CornerRadius=40"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[5].target",
+                                                       "kind":  "String",
+                                                       "value":  "SystemTray.SystemTrayFrame"
+                                                   },
+                                                   {
+                                                       "name":  "controlStyles[5].styles[0]",
+                                                       "kind":  "String",
+                                                       "value":  "Visibility=Collapsed"
+                                                   }
+                                               ],
+                 "taskbar-auto-hide-when-maximized":  [
+                                                          {
+                                                              "name":  "mode",
+                                                              "kind":  "String",
+                                                              "value":  "intersected"
+                                                          },
+                                                          {
+                                                              "name":  "foregroundWindowOnly",
+                                                              "kind":  "DWord",
+                                                              "value":  0
+                                                          },
+                                                          {
+                                                              "name":  "excludedPrograms[0]",
+                                                              "kind":  "String",
+                                                              "value":  ""
+                                                          },
+                                                          {
+                                                              "name":  "primaryMonitorOnly",
+                                                              "kind":  "DWord",
+                                                              "value":  0
+                                                          },
+                                                          {
+                                                              "name":  "oldTaskbarOnWin11",
+                                                              "kind":  "DWord",
+                                                              "value":  0
+                                                          }
+                                                      ],
+                 "taskbar-icon-size":  [
+                                           {
+                                               "name":  "TaskbarHeight",
+                                               "kind":  "DWord",
+                                               "value":  126
+                                           },
+                                           {
+                                               "name":  "IconSize",
+                                               "kind":  "DWord",
+                                               "value":  45
+                                           },
+                                           {
+                                               "name":  "TaskbarButtonWidth",
+                                               "kind":  "DWord",
+                                               "value":  66
+                                           },
+                                           {
+                                               "name":  "IconSizeSmall",
+                                               "kind":  "DWord",
+                                               "value":  16
+                                           },
+                                           {
+                                               "name":  "TaskbarButtonWidthSmall",
+                                               "kind":  "DWord",
+                                               "value":  32
+                                           }
+                                       ],
+                 "taskbar-dock-animation":  [
+                                                {
+                                                    "name":  "AnimationType",
+                                                    "kind":  "DWord",
+                                                    "value":  0
+                                                },
+                                                {
+                                                    "name":  "MaxScale",
+                                                    "kind":  "DWord",
+                                                    "value":  130
+                                                },
+                                                {
+                                                    "name":  "EffectRadius",
+                                                    "kind":  "DWord",
+                                                    "value":  100
+                                                },
+                                                {
+                                                    "name":  "SpacingFactor",
+                                                    "kind":  "DWord",
+                                                    "value":  50
+                                                },
+                                                {
+                                                    "name":  "BounceDelay",
+                                                    "kind":  "DWord",
+                                                    "value":  500
+                                                },
+                                                {
+                                                    "name":  "FocusDuration",
+                                                    "kind":  "DWord",
+                                                    "value":  150
+                                                },
+                                                {
+                                                    "name":  "MirrorForTopTaskbar",
+                                                    "kind":  "DWord",
+                                                    "value":  0
+                                                },
+                                                {
+                                                    "name":  "DisableVerticalBounce",
+                                                    "kind":  "DWord",
+                                                    "value":  0
+                                                },
+                                                {
+                                                    "name":  "TaskbarLabelsMode",
+                                                    "kind":  "DWord",
+                                                    "value":  0
+                                                },
+                                                {
+                                                    "name":  "ExcludeSystemButtonsMode",
+                                                    "kind":  "DWord",
+                                                    "value":  0
+                                                },
+                                                {
+                                                    "name":  "LerpSpeed",
+                                                    "kind":  "DWord",
+                                                    "value":  60
+                                                },
+                                                {
+                                                    "name":  "DisableBounce",
+                                                    "kind":  "DWord",
+                                                    "value":  0
+                                                }
+                                            ]
+             }
+}
