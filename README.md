@@ -1,5 +1,7 @@
 # Windhawk Taskbar Mode Switcher
 
+在使用 Windhawk 时，有时我们需要在不同的 mod 组合之间快速切换，本项目就是为解决这个问题而做的。
+
 在两套 Windhawk 配置之间快速切换。切换过程中，全屏遮罩会暂时覆盖桌面，以隐藏 explorer 重启时的闪烁，界面上仅呈现一次黑屏淡入淡出。
 
 ![demo](docs/demo.gif)
