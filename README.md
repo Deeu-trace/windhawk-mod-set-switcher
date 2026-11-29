@@ -1,4 +1,4 @@
-# Windhawk Taskbar Mode Switcher
+# Windhawk Mod Set Switcher
 
 在使用 Windhawk 时，有时我们需要在不同的 mod 组合之间快速切换，本项目就是为解决这个问题而做的。
 
@@ -12,7 +12,7 @@
 
 ## 背景
 
-Windhawk 的 mod 通过注入 `explorer.exe` 生效。改 mod 的开关（注册表里的 `Disabled` 值）不会作用到已经在运行的 explorer 上，必须让它重启，引擎才会在新进程里注入不同的 DLL。
+Windhawk 的 mod 通过注入目标进程生效。对于注入 `explorer.exe` 的 mod，改注册表里的 `Disabled` 开关不会作用到已经在运行的 explorer 上，必须让它重启，引擎才会在新进程里注入不同的 DLL。
 
 而 explorer 一重启，任务栏、桌面图标、壁纸层就全没了，屏幕上会黑一到几秒。手动换过 mod 的人应该对这次闪烁有印象。
 
@@ -40,9 +40,9 @@ Windhawk 的 mod 通过注入 `explorer.exe` 生效。改 mod 的开关（注册
 
 Windows 11、[Windhawk](https://windhawk.net/) 1.7 或更高、管理员权限（要写 `HKEY_LOCAL_MACHINE`）。
 
-### 四个 Windhawk mod
+### 默认组合用到的四个 Windhawk mod
 
-脚本按 mod ID 直接操作注册表，所以这四个要先装好。打开 Windhawk → 顶部 `Explore` → 搜索下面的名字 → `Install`：
+脚本按 mod ID 直接操作注册表，不限于任务栏 mod。仓库预置的组合用了下面四个；换成你自己的组合时，装你需要的 mod 并改 `config.json` 即可。打开 Windhawk → 顶部 `Explore` → 搜索下面的名字 → `Install`：
 
 | 在商店里搜 | mod ID | 作用 |
 |---|---|---|
@@ -108,6 +108,8 @@ Wallpaper Engine 可选。装了的话脚本会多等一会儿，确保壁纸层
 |---|---|---|
 | `transition` | `"fade"` | 用哪个转场，对应 `transitions\<名字>.ps1` |
 | `hideIconsInA` | `true` | A 模式隐藏桌面图标，B 模式自动反过来 |
+| `enableAutoHideToggle` | `true` | 是否让项目同时切换任务栏自动隐藏状态 |
+| `enableDesktopIconToggle` | `true` | 是否让项目同时切换桌面图标显示状态 |
 | `restoreExplorerWindows` | `true` | 切换后重新打开原来开着的文件夹窗口 |
 | `verboseLog` | `false` | 往日志里写诊断细节，排查问题时才需要开 |
 | `autoHideByteA` / `autoHideByteB` | `3` / `2` | 任务栏自动隐藏的原始字节，3 开 2 关 |

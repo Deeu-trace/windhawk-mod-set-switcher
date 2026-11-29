@@ -34,8 +34,10 @@ $cfg = @{
         @{ id = 'taskbar-dock-animation';           onA = $true;  onB = $true  }
     )
     transition        = 'fade'
-    hideIconsInA      = $true
-    restoreExplorerWindows = $true
+    hideIconsInA            = $true
+    enableAutoHideToggle    = $true
+    enableDesktopIconToggle = $true
+    restoreExplorerWindows  = $true
     verboseLog        = $false
     autoHideByteA     = 3
     autoHideByteB     = 2
@@ -491,41 +493,40 @@ foreach ($m in $mods) {
     }
 }
 
-# ---------- 2. native auto-hide (A: 0x03 on / B: 0x02 off) ----------
+# ---------- 2. native auto-hide (optional, taskbar only) ----------
 $needRestart = $false
-$wantByte = if ($Mode -eq 'A') { [int]$cfg.autoHideByteA } else { [int]$cfg.autoHideByteB }
-$curByte = Get-AutoHideByte
-if ($null -ne $curByte -and $curByte -ne $wantByte) {
-    try {
-        $s = (Get-Item $stuck).GetValue('Settings')
-        $s[8] = [byte]$wantByte
-        Set-ItemProperty -Path $stuck -Name 'Settings' -Value $s -Type Binary -ErrorAction Stop
-        Log ("autohide byte 0x{0:X2} -> 0x{1:X2}" -f $curByte, $wantByte)
-        $needRestart = $true
-    } catch {
-        Log ("autohide write FAILED: " + $_.Exception.Message)
+if ([bool]$cfg.enableAutoHideToggle) {
+    $wantByte = if ($Mode -eq 'A') { [int]$cfg.autoHideByteA } else { [int]$cfg.autoHideByteB }
+    $curByte = Get-AutoHideByte
+    if ($null -ne $curByte -and $curByte -ne $wantByte) {
+        try {
+            $s = (Get-Item $stuck).GetValue('Settings')
+            $s[8] = [byte]$wantByte
+            Set-ItemProperty -Path $stuck -Name 'Settings' -Value $s -Type Binary -ErrorAction Stop
+            Log ("autohide byte 0x{0:X2} -> 0x{1:X2}" -f $curByte, $wantByte)
+            $needRestart = $true
+        } catch {
+            Log ("autohide write FAILED: " + $_.Exception.Message)
+        }
+    } else {
+        if ($null -eq $curByte) {
+            Log 'autohide byte not found (StuckRects3 missing?)'
+        } else {
+            Log ("autohide byte already 0x{0:X2}" -f $curByte)
+        }
     }
 } else {
-    if ($null -eq $curByte) {
-        Log 'autohide byte not found (StuckRects3 missing?)'
-    } else {
-        Log ("autohide byte already 0x{0:X2}" -f $curByte)
-    }
+    LogV 'auto-hide toggle disabled by config'
 }
 
 # 服务没重启，给它一点时间把注册表的新状态读进去
 Pump-Ms 120
 
 # ---------- 3. did the mod state apply without restart? ----------
-$stylerShouldLoad = ($Mode -eq 'A')
-$ex = Get-Process -Name explorer -ErrorAction SilentlyContinue
-$stylerLoaded = $false
-if ($ex) {
-    try { $stylerLoaded = [bool]($ex.Modules | Where-Object { $_.ModuleName -like 'windows-11-taskbar-styler*' } | Select-Object -First 1) } catch { }
-}
-LogV ("stylerLoaded={0} expected={1}" -f $stylerLoaded, $stylerShouldLoad)
-
-if ($stylerLoaded -ne $stylerShouldLoad) { $needRestart = $true }
+# 用全体 mod 的实际注入状态判断，而不是写死某一个任务栏 mod。
+$stateBefore = Get-ModsState
+LogV ("mods before restart: " + $stateBefore.detail)
+if (-not $stateBefore.ok) { $needRestart = $true }
 
 # ---------- 4. one restart if necessary ----------
 if ($needRestart) {
@@ -557,22 +558,26 @@ if ($needRestart -and -not $stateNow.ok) {
     }
 }
 
-# ---------- 5. desktop icons ----------
-$wantHideA = if ([bool]$cfg.hideIconsInA) { 1 } else { 0 }
-$wantHide  = if ($Mode -eq 'A') { $wantHideA } else { 1 - $wantHideA }
-$cur = Get-HideIcons
-if ($cur -ne $wantHide) {
-    [WhMode]::ToggleIcons()
-    Pump-Ms 350
-    $now = Get-HideIcons
-    if ($now -ne $wantHide) {
+# ---------- 5. desktop icons (optional) ----------
+if ([bool]$cfg.enableDesktopIconToggle) {
+    $wantHideA = if ([bool]$cfg.hideIconsInA) { 1 } else { 0 }
+    $wantHide  = if ($Mode -eq 'A') { $wantHideA } else { 1 - $wantHideA }
+    $cur = Get-HideIcons
+    if ($cur -ne $wantHide) {
         [WhMode]::ToggleIcons()
-        Pump-Ms 300
+        Pump-Ms 350
         $now = Get-HideIcons
+        if ($now -ne $wantHide) {
+            [WhMode]::ToggleIcons()
+            Pump-Ms 300
+            $now = Get-HideIcons
+        }
+        Log ("icons {0} -> {1} (want {2})" -f $cur, $now, $wantHide)
+    } else {
+        Log ("icons already ok ({0})" -f $cur)
     }
-    Log ("icons {0} -> {1} (want {2})" -f $cur, $now, $wantHide)
 } else {
-    Log ("icons already ok ({0})" -f $cur)
+    LogV 'desktop icon toggle disabled by config'
 }
 
 # ---------- 5b. 把切换前打开的文件夹恢复回来 ----------
