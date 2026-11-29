@@ -1,6 +1,6 @@
 # Windhawk Taskbar Mode Switcher
 
-在两套不能同时生效的 Windhawk 任务栏配置之间快速切换。切换过程中，全屏遮罩会暂时覆盖桌面，以隐藏 explorer 重启时的闪烁，界面上仅呈现一次黑屏淡入淡出。
+在两套 Windhawk 配置之间快速切换。切换过程中，全屏遮罩会暂时覆盖桌面，以隐藏 explorer 重启时的闪烁，界面上仅呈现一次黑屏淡入淡出。
 
 ![demo](docs/demo.gif)
 
